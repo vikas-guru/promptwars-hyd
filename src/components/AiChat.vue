@@ -6,7 +6,10 @@ const input = ref('')
 const busy = ref(false)
 const error = ref('')
 const messages = ref([
-  { role: 'model', text: "Hi! I'm Gemini, wired into this scaffold. Ask me anything — or swap this panel for whatever the problem statement needs." },
+  {
+    role: 'model',
+    text: "Hi! I'm Gemini, wired into this scaffold. Ask me anything — or swap this panel for whatever the problem statement needs.",
+  },
 ])
 const scroller = ref(null)
 
@@ -40,20 +43,40 @@ async function scrollDown() {
 </script>
 
 <template>
-  <div class="flex flex-col rounded-2xl border border-white/10 bg-[var(--panel)]/80 backdrop-blur h-[440px] overflow-hidden">
+  <div
+    class="flex flex-col rounded-2xl border border-white/10 bg-[var(--panel)]/80 backdrop-blur h-[440px] overflow-hidden"
+  >
     <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
-      <span class="h-2.5 w-2.5 rounded-full" :class="ai ? 'bg-[var(--accent-2)]' : 'bg-amber-400'"></span>
-      <span class="text-sm font-medium">{{ ai ? 'Gemini 2.5 Flash — live' : 'Gemini not configured' }}</span>
+      <span
+        class="h-2.5 w-2.5 rounded-full"
+        :class="ai ? 'bg-[var(--accent-2)]' : 'bg-amber-400'"
+      />
+      <span class="text-sm font-medium">{{
+        ai ? 'Gemini 2.5 Flash — live' : 'Gemini not configured'
+      }}</span>
     </div>
 
     <div ref="scroller" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-      <div v-for="(m, i) in messages" :key="i" class="flex" :class="m.role === 'user' ? 'justify-end' : 'justify-start'">
+      <div
+        v-for="(m, i) in messages"
+        :key="i"
+        class="flex"
+        :class="m.role === 'user' ? 'justify-end' : 'justify-start'"
+      >
         <div
           class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap"
-          :class="m.role === 'user' ? 'bg-[var(--accent)] text-white' : 'bg-white/5 border border-white/10'"
-        >{{ m.text || '…' }}</div>
+          :class="
+            m.role === 'user'
+              ? 'bg-[var(--accent)] text-white'
+              : 'bg-white/5 border border-white/10'
+          "
+        >
+          {{ m.text || '…' }}
+        </div>
       </div>
-      <p v-if="error" class="text-sm text-red-400">{{ error }}</p>
+      <p v-if="error" class="text-sm text-red-400">
+        {{ error }}
+      </p>
     </div>
 
     <form class="flex gap-2 p-3 border-t border-white/10" @submit.prevent="send">
@@ -67,7 +90,9 @@ async function scrollDown() {
         type="submit"
         :disabled="!ai || busy"
         class="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
-      >{{ busy ? '…' : 'Send' }}</button>
+      >
+        {{ busy ? '…' : 'Send' }}
+      </button>
     </form>
   </div>
 </template>

@@ -4,8 +4,16 @@
 // 2. Add a Web app, copy the config values into .env (see .env.example)
 // 3. Enable Auth (Google/Anonymous) + Firestore in the console.
 import { initializeApp } from 'firebase/app'
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
+import {
+  getAuth,
+  connectAuthEmulator,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInAnonymously,
+  signOut,
+  onAuthStateChanged,
+} from 'firebase/auth'
+import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore'
 import { getStorage } from 'firebase/storage'
 
 const firebaseConfig = {
@@ -17,14 +25,31 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-// Only initialize if configured — the scaffold runs fine without Firebase
-// (AI-only mode) until you wire these values in.
+// Only treat Firebase as "configured for the cloud" when real keys are present.
 export const isFirebaseConfigured = Boolean(firebaseConfig.projectId)
 
-export const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null
+// Local DB server without any cloud account: in dev, if real keys aren't set,
+// run against the Firestore/Auth emulators using a throwaway demo project.
+// Disable with VITE_USE_EMULATOR=false. Production always uses real config.
+export const useEmulator =
+  import.meta.env.DEV && !isFirebaseConfigured && import.meta.env.VITE_USE_EMULATOR !== 'false'
+
+const activeConfig = isFirebaseConfigured
+  ? firebaseConfig
+  : useEmulator
+    ? { projectId: 'demo-promptwars', apiKey: 'demo-key' }
+    : null
+
+export const app = activeConfig ? initializeApp(activeConfig) : null
 export const auth = app ? getAuth(app) : null
 export const db = app ? getFirestore(app) : null
-export const storage = app ? getStorage(app) : null
+export const storage = isFirebaseConfigured && app ? getStorage(app) : null
+
+// Wire emulators exactly once, only in local dev without cloud keys.
+if (app && useEmulator) {
+  connectFirestoreEmulator(db, '127.0.0.1', 8080)
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+}
 
 const googleProvider = new GoogleAuthProvider()
 

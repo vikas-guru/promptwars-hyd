@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Leaderboard rules: public read, validated append-only writes, no edits/deletes.
+// Tighten per the real problem statement (e.g. gate writes behind auth) on the day.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leaderboard/{entry} {
+      allow read: if true;
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 40
+                    && request.resource.data.score is number;
+      allow update, delete: if false;
+    }
+  }
+}

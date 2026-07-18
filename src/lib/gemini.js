@@ -18,7 +18,8 @@ const DEFAULT_MODEL = 'gemini-2.5-flash'
  * @returns {Promise<string>}
  */
 export async function ask(prompt, opts = {}) {
-  if (!ai) throw new Error('Missing VITE_GEMINI_API_KEY — copy .env.example to .env and add your key.')
+  if (!ai)
+    throw new Error('Missing VITE_GEMINI_API_KEY — copy .env.example to .env and add your key.')
   const res = await ai.models.generateContent({
     model: opts.model || DEFAULT_MODEL,
     contents: prompt,
@@ -32,7 +33,8 @@ export async function ask(prompt, opts = {}) {
  * for await (const chunk of askStream('...')) { ... }
  */
 export async function* askStream(prompt, opts = {}) {
-  if (!ai) throw new Error('Missing VITE_GEMINI_API_KEY — copy .env.example to .env and add your key.')
+  if (!ai)
+    throw new Error('Missing VITE_GEMINI_API_KEY — copy .env.example to .env and add your key.')
   const stream = await ai.models.generateContentStream({
     model: opts.model || DEFAULT_MODEL,
     contents: prompt,
@@ -48,7 +50,8 @@ export async function* askStream(prompt, opts = {}) {
  * Great when the problem needs the model to fill a form / extract fields.
  */
 export async function askJson(prompt, responseSchema, opts = {}) {
-  if (!ai) throw new Error('Missing VITE_GEMINI_API_KEY — copy .env.example to .env and add your key.')
+  if (!ai)
+    throw new Error('Missing VITE_GEMINI_API_KEY — copy .env.example to .env and add your key.')
   const res = await ai.models.generateContent({
     model: opts.model || DEFAULT_MODEL,
     contents: prompt,

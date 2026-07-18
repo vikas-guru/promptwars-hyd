@@ -1,20 +1,84 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --bg: #0b0d12;
-  --panel: #141821;
-  --accent: #4f8cff; /* Google-ish blue */
-  --accent-2: #34a853; /* Google green */
+  /* Florés-inspired botanical palette */
+  --cream: #fbfaf9;
+  --cream-warm: #fff9f0;
+  --paper: #ffffff;
+  --ink: #3a3a38;
+  --ink-soft: #6a6a66;
+  --forest: #33524a; /* primary brand green */
+  --forest-2: #476d61; /* mid green */
+  --sage: #8a988f; /* muted */
+  --lime: #b9d493; /* soft lime accent */
+  --lime-soft: #e2efd0;
+  --pink: #f27fab; /* decorative pink */
+  --pink-deep: #c65d86; /* pink for text/symbols on cream */
+  --rose-soft: #fdeef2;
+
+  /* Compatibility aliases used across components */
+  --accent: #33524a;
+  --accent-2: #476d61;
+
+  --line: rgba(51, 82, 74, 0.14);
+  --line-strong: rgba(51, 82, 74, 0.22);
+  --shadow: 0 20px 45px -28px rgba(51, 82, 74, 0.45);
+  --shadow-soft: 0 10px 30px -22px rgba(51, 82, 74, 0.4);
+  --font-round:
+    ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Segoe UI', system-ui, sans-serif;
 }
 
-html, body, #app { height: 100%; }
+html,
+body,
+#app {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-round);
+  color: var(--ink);
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(79,140,255,0.18), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(52,168,83,0.14), transparent 55%),
-    var(--bg);
-  color: #e7ecf3;
+    radial-gradient(62rem 34rem at 88% -10%, rgba(242, 127, 171, 0.12), transparent 60%),
+    radial-gradient(54rem 32rem at -8% 112%, rgba(185, 212, 147, 0.22), transparent 55%),
+    radial-gradient(46rem 46rem at 50% 40%, rgba(255, 249, 240, 0.65), transparent 72%),
+    var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-.font-display { font-family: "Space Grotesk", system-ui, sans-serif; }
+
+.font-display {
+  font-family: var(--font-round);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+
+/* Uppercase botanical sub-label, echoing the reference's tracked captions */
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+/* Soft entrance for the results column */
+@keyframes bloom-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.bloom-in {
+  animation: bloom-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-in {
+    animation: none;
+  }
+}
