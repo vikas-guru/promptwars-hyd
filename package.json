@@ -10,7 +10,7 @@
     "deploy": "npm run build && firebase deploy"
   },
   "dependencies": {
-    "@google/genai": "^0.14.0",
+    "@google/genai": "^1.0.0",
     "firebase": "^11.1.0",
     "vue": "^3.5.13"
   },
