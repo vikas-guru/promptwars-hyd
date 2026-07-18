@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0d12;
+  --panel: #141821;
+  --accent: #4f8cff; /* Google-ish blue */
+  --accent-2: #34a853; /* Google green */
+}
+
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(79,140,255,0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(52,168,83,0.14), transparent 55%),
+    var(--bg);
+  color: #e7ecf3;
+}
+.font-display { font-family: "Space Grotesk", system-ui, sans-serif; }
